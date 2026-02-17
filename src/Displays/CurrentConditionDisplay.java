@@ -12,8 +12,6 @@ public class CurrentConditionDisplay implements Observer, DisplayElement {
 
     @Override
     public void update(WeatherData weatherData) {
-        // Al recibir la notificación, simplemente llamamos al método display
-        // No necesitamos guardar los datos en variables locales
         if (weatherData instanceof WeatherData) {
             display();
         }
@@ -21,7 +19,6 @@ public class CurrentConditionDisplay implements Observer, DisplayElement {
 
     @Override
     public void display() {
-        // Accedemos directamente a los getters del objeto weatherData
         System.out.println("--- Current Conditions ---");
         System.out.println("Temperature: " + weatherData.getTemperature() + "°C");
         System.out.println("Humidity: " + weatherData.getHumidity() + "%");
